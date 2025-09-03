@@ -1,0 +1,119 @@
+import React, { useMemo, useState, useEffect, useContext } from 'react'
+import Table from '@/components/table'
+import { useRouter } from 'next/router'
+import { userContext } from './_app';
+import isAuth from '@/components/isAuth';
+
+function downloadData(props) {
+    const router = useRouter()
+    
+    const Id = ({value}) => {
+        <div className=" flex items-center justify-center text-[16px]">
+           <p> {value} </p>
+        </div> 
+    }
+    const name = ({ value }) => (
+        <div className=" flex items-center justify-center text-[16px]">
+            <p>{value}</p>
+        </div>
+    );
+    
+    const email = ({ value }) => (
+        <div className=" flex items-center justify-center text-[16px]">
+            <p>{value}</p>
+        </div>
+    );
+    
+    const date = ({ value }) => (
+        <div className="flex items-center justify-center text-[16px]">
+            <p>{value}</p>
+        </div>
+    );
+    
+    const mobile = ({ value }) => (
+        <div className=" flex items-center justify-center text-[16px] ">
+            <p>{value}</p>
+        </div>
+    );
+    
+    const downloadData = () => (
+        <div className=" flex items-center justify-center">
+            <button className="text-black bg-gray-300 px-4 py-2 rounded-[4.5px] text-[14px]">Download Data</button>
+        </div>
+    );
+
+    const columns = useMemo(
+        () => [
+            {
+                Header: "ID",
+                accessor: "Id",
+                Cell: Id,
+            },
+            {
+                Header: "Name",
+                accessor: "name",
+                Cell: name,
+            },
+            {
+                Header: "Email",
+                accessor: "email",
+                Cell: email,
+            },
+            {
+                Header: "Date",
+                accessor: "date",
+                Cell: date,
+            },
+           
+            {
+                Header: "Mobile",
+                accessor: "mobile",
+                Cell: mobile,
+            },
+            {
+                Header: "Know more",
+                Cell: downloadData,
+            },
+        ],
+        []
+    );
+ 
+        const customData = [
+            { Id: "001", name: "Product A", email: "productA@example.com", date: "04 Sep 2019", mobile: "1234567890" },
+            { Id: "002", name: "Product B", email: "productB@example.com", date: "06 Sep 2012", mobile: "0987654321" },
+            { Id: "003", name: "Product c", email: "productc@example.com", date: "04 Sep 2018", mobile: "0987654321" },
+            { Id: "004", name: "Product d", email: "productd@example.com", date: "04 Sep 2019", mobile: "0987654321" },
+            { Id: "005", name: "Product e", email: "producte@example.com", date: "04 Sep 2019", mobile: "0987654321" },
+            { Id: "006", name: "Product f", email: "productf@example.com", date: "04 Sep 2019", mobile: "0987654321" },
+            { Id: "007", name: "Product g", email: "productg@example.com", date: "04 Sep 2019", mobile: "0987654321" },
+            
+        ];
+       
+
+    return (
+        <div className="w-full h-full bg-black md:pt-4 md:pb-5 md:pl-8 overflow-scroll  ">
+            <div className="pt-5 md:pb-32 pb-28  px-5  rounded-[12px] md:mt-5 mt-5">
+          <div className='bg-white border border-custom-lightGrayColor w-full md:h-[70px] rounded-[10px] md:py-0 py-2 md:px-0 px-5'>
+                    <div className='md:grid md:grid-cols-10 grid-cols-1 w-full h-full '>
+                        <div className='flex md:justify-center justify-start items-center md:border-r md:border-r-custom-lightGrayColor'>
+                            <img className='w-[20px] h-[23px]' src='/filterImg.png' />
+                        </div>
+                        <div className='flex md:justify-center justify-start items-center md:border-r md:border-r-custom-lightGrayColor md:pt-0 pt-5 md:pb-0 pb-3'>
+                            <p className='text-black text-sm font-bold'>Filter By</p>
+                        </div>
+                        <div className='col-span-8 flex md:flex-row flex-col md:justify-between justify-start md:items-center items-start'>
+                            <div className='flex items-center'>
+                                <p className='text-black font-semibold text-sm md:pl-3'>Date</p>
+                               
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+            <Table columns={columns} data={customData} />
+            </div>
+        </div>
+    )
+}
+
+export default isAuth(downloadData)
